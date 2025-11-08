@@ -31,3 +31,8 @@
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+
+/coverage
+/spec/examples.txt
+/.DS_Store
+/.byebug_history
