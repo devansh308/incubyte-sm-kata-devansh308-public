@@ -58,4 +58,16 @@ RSpec.describe 'Employees API', type: :request do
       expect(Employee.exists?(emp.id)).to be_falsey
     end
   end
+
+  describe 'POST /employees/:id/calculate_salary' do
+  it 'returns gross, tds, net for employee salary' do
+    emp = create(:employee, country: 'India', salary_cents: 15_000)
+    post "/employees/#{emp.id}/calculate_salary"
+    expect(response).to have_http_status(:ok)
+    data = JSON.parse(response.body)
+    expect(data['gross_cents']).to eq(15000)
+    expect(data['tds_cents']).to eq(1500)
+    expect(data['net_cents']).to eq(13500)
+  end
+end
 end

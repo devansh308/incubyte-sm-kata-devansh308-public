@@ -31,9 +31,10 @@ class EmployeesController < ApplicationController
     head :no_content
   end
 
-  # Placeholder (we'll implement later)
   def calculate_salary
-    head :not_implemented
+    gross_cents = @employee.salary_cents
+    result = SalaryCalculator.new(country: @employee.country, gross_cents: gross_cents).call
+    render json: result, status: :ok
   end
 
   private
