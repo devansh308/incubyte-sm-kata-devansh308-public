@@ -69,5 +69,12 @@ RSpec.describe 'Employees API', type: :request do
     expect(data['tds_cents']).to eq(1500)
     expect(data['net_cents']).to eq(13500)
   end
+
+  describe 'GET /employees/:id (not found)' do
+  it 'returns 404 for missing employee' do
+    get '/employees/999999'
+    expect(response).to have_http_status(:not_found)
+  end
+end
 end
 end
