@@ -34,7 +34,7 @@ group :development, :test do
   gem "factory_bot_rails", "~> 6.4"
   gem "faker", "~> 3.4"
   gem "simplecov", "~> 0.22", require: false
-  gem "rubocop", "~> 1.65", require: false
+  gem "rubocop", "~> 1.82", require: false
   gem "rubocop-rails", "~> 2.25", require: false
   gem "rubocop-rspec", "~> 3.0", require: false
 end
